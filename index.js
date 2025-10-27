@@ -2,41 +2,38 @@
 
 let shoppingList = []
 
-function addItem(item, shoppingList){
+function addItem(item){
     shoppingList.push(item)
-
-    return shoppingList
 
 }
 
-function removeLastItem(shoppingList){
+function removeLastItem(){
     if(shoppingList.length > 0){
         shoppingList.pop()
-        return shoppingList
     } 
+    console.log(shoppingList);
+
 } 
 
-function displayList(shoppingList){
+function displayList(){
     shoppingList.forEach( x => {
         console.log(x);
     });
 }
 
-
-// addItem('bananas', shoppingList)
-// addItem('Monster Energy Guava', shoppingList)
-// addItem('Samsung galaxy fold 8', shoppingList)
-// addItem("Welch's Fruit Snacks", shoppingList)
-// displayList(shoppingList)
-
-// removeLastItem(shoppingList)
-// displayList(shoppingList)
+// addItem('bananas')
+// addItem('Monster Energy Guava')
+// addItem('Samsung galaxy fold 8')
+// addItem("Welch's Fruit Snacks")
+// displayList()
+// removeLastItem()
+// displayList()
 
 
 
 // Task 2 : Filter and Search an Array
 
-function addItem_withFilter(item, shoppingList){
+function addItem_withFilter(item){
 
     for(x = 0 ; x <= shoppingList.length ; x++){
         if(item === shoppingList[x]){
@@ -46,11 +43,11 @@ function addItem_withFilter(item, shoppingList){
 
     shoppingList.push(item)
     
-    return shoppingList
+    
     
 }
 
-function filterItems(searrchParam , shoppingList){
+function filterItems(searrchParam){
     let searchedResults = shoppingList.filter(item =>
         item.includes(searrchParam)
     )
@@ -58,14 +55,48 @@ function filterItems(searrchParam , shoppingList){
 }
 
 
-// addItem_withFilter('bananas', shoppingList)
-// displayList(shoppingList)
-// addItem_withFilter('bananas', shoppingList)
-// addItem_withFilter('Monster Energy Guava', shoppingList)
-// addItem_withFilter('Samsung galaxy fold 8', shoppingList)
-// addItem_withFilter("Welch's Fruit Snacks", shoppingList)
-// displayList(shoppingList)
-// addItem_withFilter('carrot', shoppingList)
-// displayList(shoppingList)
+// addItem_withFilter('bananas')
+// addItem_withFilter('bananas')
+// addItem_withFilter('Monster Energy Guava')
+// displayList()
+// addItem_withFilter('Samsung galaxy fold 8')
+// addItem_withFilter("Welch's Fruit Snacks")
+// displayList()
+// addItem_withFilter('carrot')
+// displayList()
+// filterItems('h')
+// filterItems('t')
 
-// filterItems('w' ,shoppingList)
+
+
+
+// Task 3 : Render the List in the Browser
+//Re-created some funtions here, for the assignment, and these for functionallity 
+
+function itemstolist(){
+    event.preventDefault()
+    const entered_item = document.getElementById("add_item").value
+    console.log(entered_item);
+    addItem_withFilter(entered_item)
+
+    renderList()
+}
+
+function removeLastItemhtml(){
+    if(shoppingList.length > 0){
+        shoppingList.pop()
+    } 
+    console.log(shoppingList);
+
+    renderList()
+
+} 
+function renderList(){
+    const shoppingListWrapper = document.querySelector(".shopping-list--wrapper") 
+
+    const listHTML = shoppingList.map((item) => {
+        return `<li>${item}</li>`
+    }).join("");
+
+    shoppingListWrapper.innerHTML = listHTML
+}
